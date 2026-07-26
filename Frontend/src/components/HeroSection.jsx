@@ -2,7 +2,9 @@ import { Link } from "react-router-dom";
 import guitar from "../assets/guitar.png";
 
 function HeroSection() {
+
   return (
+
     <section className="bg-[#0F172A]">
 
       <div className="max-w-7xl mx-auto px-8 py-24">
@@ -34,15 +36,15 @@ function HeroSection() {
             <div className="flex gap-5 mt-10">
 
               <Link
-                to="/bands"
-                className="bg-[#7C3AED] px-7 py-4 rounded-xl hover:bg-[#6D28D9]"
+                to="/login"
+                className="bg-[#7C3AED] px-7 py-4 rounded-xl hover:bg-[#6D28D9] transition text-white font-semibold"
               >
                 Explore Bands
               </Link>
 
               <Link
-                to="/events"
-                className="border border-[#334155] px-7 py-4 rounded-xl hover:border-[#7C3AED]"
+                to="/login"
+                className="border border-[#334155] px-7 py-4 rounded-xl hover:border-[#7C3AED] hover:text-white transition text-gray-300 font-semibold"
               >
                 Upcoming Events
               </Link>
@@ -68,7 +70,9 @@ function HeroSection() {
       </div>
 
     </section>
+
   );
+
 }
 
 export default HeroSection;

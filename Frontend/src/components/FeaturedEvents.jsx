@@ -1,4 +1,4 @@
-import EventCard from "./EventCard";
+import FeaturedEventCard from "./FeaturedEventCard";
 import events from "../data/events";
 
 function FeaturedEvents() {
@@ -28,11 +28,11 @@ function FeaturedEvents() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
         {events.map((event) => (
-          <EventCard
-            key={event.id}
-            event={event}
-          />
-        ))}
+    <FeaturedEventCard
+        key={event.id}
+        event={event}
+    />
+))}
 
       </div>
 

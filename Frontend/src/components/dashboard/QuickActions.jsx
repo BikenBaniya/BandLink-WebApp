@@ -4,7 +4,6 @@ import {
     Music2,
     CalendarPlus,
     Users,
-    SquarePen,
 } from "lucide-react";
 
 function QuickActions() {
@@ -12,31 +11,33 @@ function QuickActions() {
     const navigate = useNavigate();
 
     const actions = [
+
         {
             title: "Create Band",
+            description: "Create and manage your band",
             icon: Music2,
             path: "/create-band",
         },
+
         {
             title: "Create Event",
+            description: "Create a live music event",
             icon: CalendarPlus,
-            path: "/create-event",
+            path: "/events",
         },
+
         {
-            title: "Recruit Members",
+            title: "Recruitment",
+            description: "Find musicians for your band",
             icon: Users,
-            path: "/recruit-member",
+            path: "/recruitment",
         },
-        {
-            title: "Create Post",
-            icon: SquarePen,
-            path: "/create-post",
-        },
+
     ];
 
     return (
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
             {actions.map((action) => {
 
@@ -48,17 +49,17 @@ function QuickActions() {
                         key={action.title}
                         onClick={() => navigate(action.path)}
                         className="
-                        bg-[#18212F]
-                        border
-                        border-[#2B314A]
-                        rounded-2xl
-                        p-7
-                        text-left
-                        transition-all
-                        duration-300
-                        hover:border-[#7C3AED]
-                        hover:-translate-y-1
-                        hover:shadow-xl
+                            bg-[#18212F]
+                            border
+                            border-[#2B314A]
+                            rounded-2xl
+                            p-7
+                            text-left
+                            transition-all
+                            duration-300
+                            hover:border-[#7C3AED]
+                            hover:-translate-y-1
+                            hover:shadow-xl
                         "
                     >
 
@@ -79,7 +80,7 @@ function QuickActions() {
 
                         <p className="text-gray-400 text-sm mt-2">
 
-                            Manage your music community
+                            {action.description}
 
                         </p>
 

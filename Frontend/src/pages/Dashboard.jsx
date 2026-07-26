@@ -2,7 +2,7 @@ import WelcomeCard from "../components/dashboard/WelcomeCard";
 import QuickActions from "../components/dashboard/QuickActions";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
-
+import RecentRecruitments from "../components/dashboard/RecentRecruitments";
 function Dashboard() {
 
     const user = JSON.parse(localStorage.getItem("user"));
@@ -118,67 +118,8 @@ function Dashboard() {
                     <QuickActions />
                     {/* Recent Recruitment */}
 
-<section className="mt-14">
 
-    <div className="flex items-center justify-between mb-6">
-
-        <div>
-
-            <h2 className="text-3xl font-bold text-white">
-
-                Recent Recruitment
-
-            </h2>
-
-            <p className="text-gray-400 mt-2">
-
-                Find musicians looking for band members.
-
-            </p>
-
-        </div>
-
-        <button className="text-[#A855F7] hover:text-white transition">
-
-            View All
-
-        </button>
-
-    </div>
-
-    <div className="bg-[#18212F] border border-[#2B314A] rounded-2xl p-8">
-
-        <h3 className="text-xl font-semibold text-white">
-
-            Biken & The Merz
-
-        </h3>
-
-        <p className="text-gray-400 mt-3">
-
-            Looking for a drummer with live performance experience.
-
-        </p>
-
-        <div className="flex gap-3 mt-5">
-
-            <span className="bg-[#7C3AED]/20 text-[#C084FC] px-4 py-2 rounded-lg text-sm">
-
-                Kathmandu
-
-            </span>
-
-            <span className="bg-[#7C3AED]/20 text-[#C084FC] px-4 py-2 rounded-lg text-sm">
-
-                Drummer
-
-            </span>
-
-        </div>
-
-    </div>
-
-</section>
+<RecentRecruitments />
 
 {/* Browse */}
 

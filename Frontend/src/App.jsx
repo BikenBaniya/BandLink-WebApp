@@ -13,10 +13,17 @@ import ProtectedRoute from "./components/ProtectedRoute";
 
 import CreateBand from "./pages/CreateBand";
 import EditBand from "./pages/EditBand";
+import EditEvent from "./pages/EditEvent";
 import Bands from "./pages/Bands";
+
 import Events from "./pages/Events";
+import CreateEvent from "./pages/CreateEvent";
+
 import Recruitment from "./pages/Recruitment";
+import EditRecruitment from "./pages/EditRecruitment";
+
 import MyProfile from "./pages/MyProfile";
+import EditProfile from "./pages/EditProfile";
 
 function App() {
 
@@ -65,6 +72,8 @@ function App() {
                     }
                 />
 
+                {/* ================= BANDS ================= */}
+
                 <Route
                     path="/bands"
                     element={
@@ -82,6 +91,14 @@ function App() {
                         </ProtectedRoute>
                     }
                 />
+                <Route
+    path="/edit-event/:id"
+    element={
+        <ProtectedRoute>
+            <EditEvent />
+        </ProtectedRoute>
+    }
+/>
 
                 <Route
                     path="/edit-band/:id"
@@ -91,6 +108,8 @@ function App() {
                         </ProtectedRoute>
                     }
                 />
+
+                {/* ================= EVENTS ================= */}
 
                 <Route
                     path="/events"
@@ -102,6 +121,17 @@ function App() {
                 />
 
                 <Route
+                    path="/create-event"
+                    element={
+                        <ProtectedRoute>
+                            <CreateEvent />
+                        </ProtectedRoute>
+                    }
+                />
+
+                {/* ================= RECRUITMENT ================= */}
+
+                <Route
                     path="/recruitment"
                     element={
                         <ProtectedRoute>
@@ -111,6 +141,17 @@ function App() {
                 />
 
                 <Route
+                    path="/edit-recruitment/:id"
+                    element={
+                        <ProtectedRoute>
+                            <EditRecruitment />
+                        </ProtectedRoute>
+                    }
+                />
+
+                {/* ================= PROFILE ================= */}
+
+                <Route
                     path="/my-profile"
                     element={
                         <ProtectedRoute>
@@ -118,6 +159,14 @@ function App() {
                         </ProtectedRoute>
                     }
                 />
+                <Route
+    path="/edit-profile"
+    element={
+        <ProtectedRoute>
+            <EditProfile />
+        </ProtectedRoute>
+    }
+/>
 
                 <Route
                     path="*"

@@ -1,9 +1,10 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import logo from "../../assets/logo.png";
 
 function Navbar() {
 
     const navigate = useNavigate();
+    const location = useLocation();
 
     const user = JSON.parse(localStorage.getItem("user"));
 
@@ -15,6 +16,11 @@ function Navbar() {
         navigate("/login");
 
     };
+
+    const active = (path) =>
+        location.pathname === path
+            ? "text-[#A855F7] font-semibold"
+            : "text-gray-300 hover:text-[#A855F7] transition";
 
     return (
 
@@ -39,29 +45,36 @@ function Navbar() {
                 <nav className="hidden lg:flex items-center gap-10">
 
                     <Link
+                        to="/dashboard"
+                        className={active("/dashboard")}
+                    >
+                        Dashboard
+                    </Link>
+
+                    <Link
                         to="/bands"
-                        className="text-gray-300 hover:text-[#A855F7] transition"
+                        className={active("/bands")}
                     >
                         Bands
                     </Link>
 
                     <Link
                         to="/events"
-                        className="text-gray-300 hover:text-[#A855F7] transition"
+                        className={active("/events")}
                     >
                         Events
                     </Link>
 
                     <Link
                         to="/recruitment"
-                        className="text-gray-300 hover:text-[#A855F7] transition"
+                        className={active("/recruitment")}
                     >
                         Recruitment
                     </Link>
 
                     <Link
                         to="/my-profile"
-                        className="text-gray-300 hover:text-[#A855F7] transition"
+                        className={active("/my-profile")}
                     >
                         My Profile
                     </Link>

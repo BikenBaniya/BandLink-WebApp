@@ -11,7 +11,6 @@ import {
 function EditBand() {
 
     const navigate = useNavigate();
-
     const { id } = useParams();
 
     const [loading, setLoading] = useState(true);
@@ -27,9 +26,7 @@ function EditBand() {
     });
 
     useEffect(() => {
-
         loadBand();
-
     }, []);
 
     const loadBand = async () => {
@@ -49,7 +46,7 @@ function EditBand() {
             if (response.data.cover_image) {
 
                 setPreview(
-                    `http://localhost:5000/uploads/${response.data.cover_image}`
+                    `${import.meta.env.VITE_API_URL}/uploads/${response.data.cover_image}`
                 );
 
             }
@@ -79,9 +76,7 @@ function EditBand() {
 
             if (file) {
 
-                setPreview(
-                    URL.createObjectURL(file)
-                );
+                setPreview(URL.createObjectURL(file));
 
             }
 
@@ -95,7 +90,8 @@ function EditBand() {
         }
 
     };
-        const handleSubmit = async (e) => {
+
+    const handleSubmit = async (e) => {
 
         e.preventDefault();
 
@@ -137,18 +133,13 @@ function EditBand() {
     if (loading) {
 
         return (
-
             <div className="min-h-screen flex items-center justify-center bg-[#0F172A] text-white">
-
                 Loading...
-
             </div>
-
         );
 
     }
-
-    return (
+        return (
 
         <div className="min-h-screen bg-[#0F172A] text-white">
 
@@ -159,7 +150,7 @@ function EditBand() {
                     className="flex items-center gap-2 text-gray-400 hover:text-white mb-8"
                 >
                     <ArrowLeft size={20} />
-                    Back
+                    Back to Bands
                 </button>
 
                 <div className="bg-[#18212F] border border-[#2B314A] rounded-2xl p-8">
@@ -213,20 +204,28 @@ function EditBand() {
                             className="w-full bg-[#111827] border border-[#2B314A] rounded-xl px-5 py-4 outline-none focus:border-[#7C3AED]"
                         />
 
-                        <input
-                            type="file"
-                            name="cover_image"
-                            accept="image/*"
-                            onChange={handleChange}
-                            className="w-full bg-[#111827] border border-[#2B314A] rounded-xl px-5 py-3"
-                        />
+                        <div>
+
+                            <label className="block text-gray-300 mb-2">
+                                Band Cover Image
+                            </label>
+
+                            <input
+                                type="file"
+                                name="cover_image"
+                                accept="image/*"
+                                onChange={handleChange}
+                                className="w-full bg-[#111827] border border-[#2B314A] rounded-xl px-5 py-3"
+                            />
+
+                        </div>
 
                         {preview && (
 
                             <img
                                 src={preview}
                                 alt="Preview"
-                                className="w-full h-64 object-cover rounded-xl"
+                                className="w-full h-64 object-cover rounded-xl border border-[#2B314A]"
                             />
 
                         )}

@@ -1,0 +1,13 @@
+# Backend
+Backend/node_modules/
+Backend/coverage/
+Backend/.env
+Backend/uploads/
+
+# Frontend
+Frontend/node_modules/
+Frontend/dist/
+
+# OS
+.DS_Store
+Thumbs.db
